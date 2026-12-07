@@ -1,0 +1,5 @@
+prioridade;classificacao;tempo_max_min
+1;Emergencia;0
+2;Urgencia;60
+3;Pouco urgente;120
+4;Nao urgente;240

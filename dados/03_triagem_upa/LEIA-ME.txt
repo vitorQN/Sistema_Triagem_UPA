@@ -1,0 +1,34 @@
+TEMA 3 – TRIAGEM POR CLASSIFICAÇÃO DE RISCO NA UPA DE CRUZ DAS ALMAS
+
+CONTEXTO
+  Na UPA 24h de Cruz das Almas, a ordem de atendimento não é a ordem de chegada: depende da
+  classificação de risco feita no acolhimento. O painel da unidade informa o tempo máximo de espera
+  de cada categoria. Este tema é uma SIMULAÇÃO DIDÁTICA, e não uma ferramenta clínica.
+
+ARQUIVOS
+  tempos_maximos.csv     DADO REAL. As 4 categorias do painel da UPA e o tempo máximo (minutos).
+                         Emergência = atendimento imediato (0).
+  chegadas_ficticio.csv  DADO FICTÍCIO. 140 chegadas em um dia (ordem de grandeza das projeções
+                         divulgadas para a unidade): horário; senha; classificação. Sem nomes nem
+                         queixas clínicas.
+
+USO DE FILA OU PILHA
+  Uma fila (deque) por categoria. Chama-se sempre o primeiro da categoria mais grave que não esteja
+  vazia; dentro da mesma categoria, vale a ordem de chegada. Alertar quem passou do tempo máximo.
+
+FONTE
+  Diamante Negro Notícias (06/11/2025), com crédito ao Portal Cruzalmense: "Classificação de risco
+  define ordem de atendimento na UPA de Cruz das Almas".
+  https://www.diamantenegronoticias.com.br/2025/11/classificacao-de-risco-define-ordem-de.html
+
+COMO LER UM ARQUIVO DESTE TEMA EM PYTHON
+  Todos os arquivos são texto (UTF-8), uma linha por registro, campos separados por ponto e vírgula (;).
+  A primeira linha é o cabeçalho. Números decimais usam ponto (ex.: 630.62).
+
+  with open("ARQUIVO.csv", encoding="utf-8") as arq:
+      next(arq)                      # pula o cabeçalho
+      for linha in arq:
+          campos = linha.strip().split(";")
+          print(campos)
+
+  Campo vazio (;;) significa dado não disponível na fonte. O programa deve tratar esse caso.

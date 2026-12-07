@@ -1,0 +1,19 @@
+PROJETO FINAL – ALGORITMOS E PROGRAMAÇÃO – UFRB/CETEC – 2026.2
+TEMAS E ARQUIVOS DE DADOS
+
+Cada pasta corresponde a um tema e contém:
+  - arquivos .csv (texto, separados por ponto e vírgula, primeira linha = cabeçalho);
+  - LEIA-ME.txt com o contexto, a origem de cada arquivo, a sugestão de uso de fila ou pilha e as fontes.
+
+Arquivos com "_ficticio" no nome foram gerados para o projeto e não descrevem pessoas ou fatos reais.
+Os demais contêm dados reais, retirados das fontes indicadas em cada LEIA-ME.
+Nenhum arquivo contém dados pessoais.
+
+TEMAS
+  01_cruz_recicla      Fila de coleta seletiva e pesagem por material (Cruz Recicla / Coomarba)
+  02_fila_ru           Fila do Restaurante Universitário com cotas de refeições
+  03_triagem_upa       Triagem por classificação de risco na UPA de Cruz das Almas
+  04_cesta_basica      Monitor da Cesta Básica de Cruz das Almas
+  05_merenda_pnae      Conferência das entregas da merenda escolar (PNAE) nas escolas municipais
+  06_biblioteca        Reservas e devoluções na Biblioteca da UFRB
+  07_sao_joao          Grade e atrasos dos shows do São João de Cruz 2026

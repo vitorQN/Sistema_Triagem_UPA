@@ -1,10 +1,40 @@
 import csv
-import sys
+from pathlib import Path
 
-def ler_dados(arquivo):
+Registro = dict[str, str | None]
 
-    with open(arquivo, encoding="utf-8") as arq:
-      next(arq)                      
-      for linha in arq:
-          campos = linha.strip().split(";")
-          print(campos)
+
+def ler_dados(arquivo: str | Path) -> list[Registro]:
+    
+    with open(arquivo, encoding="utf-8-sig", newline="") as arq:
+        leitor = csv.DictReader(arq, delimiter=";")
+        if leitor.fieldnames is None:
+            print(f"O arquivo {arquivo} não possui cabeçalho.")
+            return []
+
+        cabecalhos = []
+        for campo in leitor.fieldnames:
+            if campo is not None:
+                cabecalhos.append(campo.strip())
+
+        if len(cabecalhos) != len(leitor.fieldnames) or len(set(cabecalhos)) != len(cabecalhos):
+            print(f"O arquivo {arquivo} possui cabeçalhos vazios ou duplicados.")
+            return []
+        leitor.fieldnames = cabecalhos
+
+        registros: list[Registro] = []
+        numero_linha = 2
+        for linha in leitor:
+            if None in linha:
+                print(f"O arquivo {arquivo}, linha {numero_linha}, possui campos extras.")
+                return []
+            
+            registro: Registro = {}
+            
+            for campo in cabecalhos:
+                valor = linha.get(campo)
+                registro[campo] = valor.strip() or None if valor is not None else None
+            registros.append(registro)
+            numero_linha += 1
+
+    return registros

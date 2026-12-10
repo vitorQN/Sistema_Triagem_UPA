@@ -1,16 +1,15 @@
 from pathlib import Path
 from dados.leitura_dados import ler_dados, Registro
-from funcao import *
+from checar_tempo import *
+from formata import formata_resposta
+
 PASTA_DADOS = Path(__file__).resolve().parent / "dados" / "03_triagem_upa"
 
 
 
 
-def main() -> None:
+def main() :
    
-    
-        
-        
     geral=ler_dados(PASTA_DADOS / "chegadas_ficticio.csv")
 
     emergencia=[]
@@ -18,49 +17,54 @@ def main() -> None:
     pouco_urgente=[]
     nao_urgente=[]
 
+    formatacao=[]
 
+    def classificacao (geral):
+         
+        for classificacao in geral:
+                prioridade = classificacao.get("classificacao")
+                if prioridade == "Emergencia":
+                        emergencia.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
+                elif prioridade == "Urgencia":
+                        urgencia.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
+                elif prioridade == "Pouco urgente":
+                        pouco_urgente.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
+                elif prioridade == "Nao urgente":
+                        nao_urgente.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
 
-    for classificacao in geral:
-       prioridade=classificacao.get("classificacao")
-       if prioridade =="Emergencia":
-              emergencia.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
-       elif prioridade =="Urgencia":
-              urgencia.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
-       elif prioridade =="Pouco urgente":
-              pouco_urgente.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
-       elif prioridade =="Nao urgente":
-              nao_urgente.append([classificacao.get("horario_chegada"), classificacao.get("senha")])
+    classificacao(geral)
 
-
-    for cont in range(0, 1440, 30):
+    for cont in range(0, 1440, 10):
         temp=desconverter(cont)
         if emergencia != [] and checar_tempo(emergencia[0][0],temp)>=0:
-            print("O paciente com a senha",emergencia[0][1],"que chegou em",emergencia[0][0],"foi atendido no horário",desconverter(cont),"atendimento imediato.")
+            formatacao.append([emergencia[0][1],emergencia[0][0], desconverter(cont), "Imediato"])
             emergencia.pop(0)
 
         elif urgencia != [] and checar_tempo(urgencia[0][0],temp)>=60:
-            print("O paciente com a senha",urgencia[0][1],"que chegou em",urgencia[0][0],"foi atendido no horário",desconverter(cont),"com atraso.")
+            formatacao.append([urgencia[0][1],urgencia[0][0], desconverter(cont), "Com atraso"])
             urgencia.pop(0)
 
         elif pouco_urgente != [] and checar_tempo(pouco_urgente[0][0],temp)>=120:
-            print("O paciente com a senha",pouco_urgente[0][1],"que chegou em",pouco_urgente[0][0],"foi atendido no horário",desconverter(cont),"com atraso.")
+            formatacao.append([pouco_urgente[0][1],pouco_urgente[0][0], desconverter(cont), "Com atraso"])  
             pouco_urgente.pop(0)
 
         elif nao_urgente != [] and checar_tempo(nao_urgente[0][0],temp)>=240:
-            print("O paciente com a senha",nao_urgente[0][1],"que chegou em",nao_urgente[0][0],"foi atendido no horário",desconverter(cont),"com atraso.")
+            formatacao.append([nao_urgente[0][1],nao_urgente[0][0], desconverter(cont), "Com atraso"])
             nao_urgente.pop(0)
 
         elif urgencia != [] and checar_tempo(urgencia[0][0],temp)>0:
-            print("O paciente com a senha",urgencia[0][1],"que chegou em",urgencia[0][0],"foi atendido no horário",desconverter(cont),"sem atraso.")
+            formatacao.append([urgencia[0][1],urgencia[0][0], desconverter(cont),  "Sem atraso"])
             urgencia.pop(0)
 
         elif pouco_urgente != [] and checar_tempo(pouco_urgente[0][0],temp)>0:
-            print("O paciente com a senha",pouco_urgente[0][1],"que chegou em",pouco_urgente[0][0],"foi atendido no horário",desconverter(cont),"sem atraso.")
+            formatacao.append([pouco_urgente[0][1],pouco_urgente[0][0], desconverter(cont), "Sem atraso"])
             pouco_urgente.pop(0)
 
         elif nao_urgente != [] and checar_tempo(nao_urgente[0][0],temp)>0:
-            print("O paciente com a senha",nao_urgente[0][1],"que chegou em",nao_urgente[0][0],"foi atendido no horário",desconverter(cont),"sem atraso.")
+            formatacao.append([nao_urgente[0][1],nao_urgente[0][0], desconverter(cont), "Sem atraso"])  
             nao_urgente.pop(0)
+
+    formata_resposta(formatacao)
 
 
 

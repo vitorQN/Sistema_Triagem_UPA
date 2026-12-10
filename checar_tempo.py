@@ -11,6 +11,7 @@ def converter(horas):
     minutos=int(horario[1])+hora
 
     return minutos
+
 def desconverter(cont):
     hora=cont//60
     if hora<10:

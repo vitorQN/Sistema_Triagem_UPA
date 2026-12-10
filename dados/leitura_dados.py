@@ -8,13 +8,13 @@ def ler_dados(arquivo: str | Path) -> list[Registro]:
     
     with open(arquivo, encoding="utf-8-sig", newline="") as arq:
         leitor = csv.DictReader(arq, delimiter=";")
-        if leitor.fieldnames is None:
+        if leitor.fieldnames == None:
             print(f"O arquivo {arquivo} não possui cabeçalho.")
             return []
 
         cabecalhos = []
         for campo in leitor.fieldnames:
-            if campo is not None:
+            if campo != None:
                 cabecalhos.append(campo.strip())
 
         if len(cabecalhos) != len(leitor.fieldnames) or len(set(cabecalhos)) != len(cabecalhos):

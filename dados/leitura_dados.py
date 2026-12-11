@@ -8,6 +8,7 @@ def ler_dados(arquivo: str | Path) -> list[Registro]:
     
     with open(arquivo, encoding="utf-8-sig", newline="") as arq:
         leitor = csv.DictReader(arq, delimiter=";")
+        
         if leitor.fieldnames == None:
             print(f"O arquivo {arquivo} não possui cabeçalho.")
             return []
@@ -33,7 +34,11 @@ def ler_dados(arquivo: str | Path) -> list[Registro]:
             
             for campo in cabecalhos:
                 valor = linha.get(campo)
-                registro[campo] = valor.strip() or None if valor is not None else None
+                if valor != None:
+                    valor = valor.strip()
+                    if valor == "":
+                        valor = None
+                registro[campo] = valor
             registros.append(registro)
             numero_linha += 1
 

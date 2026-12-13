@@ -25,6 +25,7 @@ def ler_dados(arquivo: str | Path) -> list[Registro]:
 
         registros: list[Registro] = []
         numero_linha = 2
+        
         for linha in leitor:
             if None in linha:
                 print(f"O arquivo {arquivo}, linha {numero_linha}, possui campos extras.")

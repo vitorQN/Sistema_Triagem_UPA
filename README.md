@@ -1,174 +1,95 @@
 # Triagem por classificação de risco na UPA de Cruz das Almas
+#### Autor(es): Vitor de Queiroz Nunes e Bryan Lucas Santos Gonçalves
+#### Turma: Algoritmos e Programação — 2026.2 (terça e quinta)
+#### Vídeo: [Adicionar o link do vídeo de apresentação]
 
-Projeto didático da disciplina de Algoritmos e Programação da UFRB/CETEC,
-desenvolvido por Vitor de Queiroz Nunes e Bryan Lucas Santos Gonçalves.
+#### Descrição
+Este projeto é uma simulação didática da organização do atendimento em uma
+Unidade de Pronto Atendimento (UPA) por classificação de risco. O problema
+abordado é a ordem de atendimento: ela considera a prioridade da classificação,
+e não apenas a ordem geral de chegada.
 
-## Sobre o projeto
+O programa lê um arquivo CSV com horários, senhas e classificações, distribui
+os registros em uma fila para cada categoria e simula o atendimento ao longo
+do dia, em intervalos de 10 minutos. A cada intervalo, verifica as categorias
+da mais prioritária para a menos prioritária e imprime uma tabela com a senha,
+o horário de chegada, o horário simulado do atendimento e a situação em relação
+ao tempo máximo de espera.
 
-O programa simula a organização do atendimento por classificação de risco
-na UPA de Cruz das Almas. O objetivo é aplicar estruturas de dados, leitura de
-arquivos CSV, conversão de horários e registros de atendimento em um exemplo
-prático.
-
-A simulação cria uma fila separada para cada classificação e, a cada intervalo
-de 10 minutos entre `00:00` e `23:50`, chama um paciente já disponível. A
-prioridade é Emergência, seguida de Urgência, Pouco urgente e Não urgente.
-Dentro da mesma classificação, a senha mais antiga é atendida primeiro.
-
-Não é uma ferramenta clínica. Os dados de chegadas são fictícios e não contêm
-nomes, queixas ou informações pessoais. O programa não representa profissionais,
-consultórios, duração real de consultas ou capacidade operacional da unidade.
-
-## Resultado da simulação
-
-O programa percorre o dia em horários discretos de 10 minutos e imprime uma
-tabela com:
-
-- senha;
-- horário de chegada;
-- horário simulado do atendimento;
-- situação em relação ao tempo máximo.
-
-Os possíveis resultados são:
-
-| Resultado | Significado no programa |
-|---|---|
-| `Imediato` | Paciente de Emergência atendido assim que disponível |
-| `Sem atraso` | Tempo de espera positivo, dentro do limite da categoria |
-| `Com atraso` | Tempo de espera chegou ou ultrapassou o limite da categoria |
-
-No momento da implementação atual, o horário de atendimento é arredondado para
-o próximo ponto de 10 minutos. Por isso, uma chegada às `00:29`, por exemplo,
-pode ser atendida às `00:30`.
-
-## Dados
-
-### `dados/03_triagem_upa/chegadas_ficticio.csv`
-
-Contém 140 registros fictícios de uma única simulação diária. Cada registro
-possui:
-
-| Campo | Descrição |
-|---|---|
-| `horario_chegada` | Horário fictício no formato `HH:MM` |
-| `senha` | Identificador fictício da chegada |
-| `classificacao` | Emergencia, Urgencia, Pouco urgente ou Nao urgente |
-
-### `dados/03_triagem_upa/tempos_maximos.csv`
-
-Contém a prioridade e o tempo máximo de espera informado pelo painel citado
-pela fonte do tema:
-
-| Prioridade | Classificação | Tempo máximo |
-|---|---|---:|
-| 1 | Emergencia | 0 minutos |
-| 2 | Urgencia | 60 minutos |
-| 3 | Pouco urgente | 120 minutos |
-| 4 | Nao urgente | 240 minutos |
-
-### Contexto dos dados
-
-Os arquivos estão em [`dados/03_triagem_upa/`](dados/03_triagem_upa/) e usam
-texto codificado em UTF-8 com campos separados por ponto e vírgula. A explicação
-completa do tema e suas fontes está em
-[`LEIA-ME.txt`](dados/03_triagem_upa/LEIA-ME.txt).
-
-## Estrutura do código
-
-- [`project.py`](project.py): fluxo principal da simulação. Lê as chegadas,
-  separa as pessoas por classificação e percorre o dia em intervalos de 10
-  minutos.
-- [`checar_tempo.py`](checar_tempo.py): converte horários para minutos,
-  calcula diferenças e realiza a conversão inversa.
-- [`formata.py`](formata.py): formata e imprime a tabela de atendimentos.
-- [`dados/leitura_dados.py`](dados/leitura_dados.py): abre arquivos CSV,
-  normaliza cabeçalhos e valores e retorna uma lista de registros.
-- [`test_project.py`](test_project.py): testes de leitura, conversão,
-  formatação e tratamento de campos extras.
-- [`dados/03_triagem_upa/tempos_maximos.csv`](dados/03_triagem_upa/tempos_maximos.csv):
-  limites de espera das categorias.
-- [`dados/03_triagem_upa/chegadas_ficticio.csv`](dados/03_triagem_upa/chegadas_ficticio.csv):
-  chegadas usadas pela simulação.
-
-## Funcionamento
-
-1. `project.py` calcula o caminho dos arquivos a partir do próprio diretório,
-   portanto não depende da pasta atual usada no terminal.
-2. `ler_dados` lê o CSV com o separador `;`, remove espaços dos valores e
-   transforma campos vazios em `None`.
-3. Os registros são distribuídos em quatro listas, uma por classificação.
-4. Para cada ponto de 10 minutos, o programa verifica a fila mais prioritária:
-   - Emergência com pessoa já chegada é atendida imediatamente.
-   - Urgência é atendida quando chega ou quando ultrapassa 60 minutos.
-   - Pouco urgente é atendida quando chega ou quando ultrapassa 120 minutos.
-   - Não urgente é atendida quando chega ou quando ultrapassa 240 minutos.
-5. A pessoa atendida é retirada da frente da lista. Assim, mantém-se a ordem
-   de chegada dentro de cada classificação.
-
-As quatro filas são listas comuns do Python. O programa não usa `deque`, apesar
-de a documentação geral do tema sugerir esse tipo de fila.
-
-## Como executar
-
-É necessário ter Python instalado. A execução mais direta, a partir da raiz do
-projeto, é:
+Para executar, use Python a partir da pasta principal do projeto:
 
 ```powershell
 python project.py
 ```
 
-Caso o Python esteja configurado dentro de um ambiente virtual deste projeto:
+Para executar os testes automatizados:
 
 ```powershell
-.venv\Scripts\python.exe project.py
-```
-
-Também é possível executar o programa sem a saída anterior usando:
-
-```powershell
-python -m project
-```
-
-O programa não solicita dados interativamente: ele lê os CSVs e imprime toda a
-simulação automaticamente.
-
-## Instalação e testes
-
-Instale a dependência de testes a partir da raiz do projeto:
-
-```powershell
-python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-Com o ambiente virtual já criado neste projeto:
+Esta é uma simulação educacional, não uma ferramenta clínica. Ela não modela
+consultas, profissionais, capacidade da unidade ou decisões reais de triagem.
 
-```powershell
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest -q
-```
+#### Arquivos
+- `project.py`: fluxo principal; carrega as chegadas, chama `enfileirar` para
+  montar as filas e executa a simulação.
+- `checar_tempo.py`: converte horários para minutos, calcula diferenças e
+  converte minutos de volta para o formato `HH:MM`.
+- `formata.py`: imprime a tabela dos atendimentos simulados.
+- `dados/leitura_dados.py`: lê arquivos CSV separados por ponto e vírgula,
+  remove espaços e trata campos vazios.
+- `test_project.py`: testes de leitura de CSV, cálculo e conversão de horários,
+  distribuição nas filas e formatação da saída.
+- `dados/03_triagem_upa/chegadas_ficticio.csv`: contém 140 chegadas fictícias
+  de um dia, com horário, senha e classificação. Não inclui nomes nem queixas
+  clínicas.
+- `dados/03_triagem_upa/tempos_maximos.csv`: contém as categorias e os tempos
+  máximos de espera informados pela fonte do tema. São dados apresentados como
+  reais no material fornecido para o projeto; não são registros de pacientes.
+- `dados/03_triagem_upa/LEIA-ME.txt`: descreve o tema, a origem dos dados e a
+  sugestão de uso de filas.
+- `LEIA-ME_GERAL.txt`: explica a organização geral dos temas e arquivos de
+  dados fornecidos para o projeto.
+- `requirements.txt`: registra as dependências declaradas para o projeto.
 
-O `requirements.txt` inclui pytest e pathlib. A biblioteca `pathlib` já faz parte
-da instalação padrão do Python moderno, mas é mantida no arquivo do projeto
-para registrar a configuração original.
+Os dados de chegada são fictícios. Os tempos por classificação são os dados
+de referência do tema, cuja fonte e contexto estão descritos em
+`dados/03_triagem_upa/LEIA-ME.txt`.
 
-## Limitações conhecidas
+#### Decisões de projeto
+Foi escolhida uma fila FIFO (`deque`) para cada classificação, em vez de uma
+pilha. Uma fila permite retirar primeiro quem chegou há mais tempo dentro da
+mesma categoria; uma pilha atenderia primeiro a chegada mais recente. A função
+`enfileirar` distribui os registros pelas quatro filas, e `popleft()` remove
+da frente a pessoa atendida.
 
-- Não considera chegadas reais em todos os horários, somente os marcos de
-  10 minutos.
-- Não considera tempo de consulta nem ociosidade dos profissionais.
-- Não garante atendimento de todos os registros no final do período exibido,
-  pois a simulação termina às `23:50`.
-- A classificação e o limite real devem ser validados por profissionais de
-  saúde; esta simulação não é uma recomendação clínica.
-- Os nomes dos campos e das classificações são escritos sem acento nos arquivos
-  de dados por consistência com o arquivo-fonte.
+A prioridade entre categorias é Emergência, Urgência, Pouco urgente e Não
+urgente. A simulação percorre os horários de `00:00` a `23:50` em intervalos
+de 10 minutos e atende no máximo uma pessoa por intervalo. Os limites usados
+para sinalizar atraso são 0, 60, 120 e 240 minutos, respectivamente, conforme
+`tempos_maximos.csv`.
 
-## Autoria e uso educacional
+Os horários são discretos: uma chegada pode aguardar até o próximo intervalo
+simulado para ser considerada. O programa não estima duração de consulta nem
+simula a disponibilidade de equipes.
 
-Este repositório foi criado para fins educacionais no contexto da disciplina
-de Algoritmos e Programação da UFRB/CETEC, turma de 2026.2.
+#### Planejado × realizado
+- **Bom — realizado:** leitura dos dados, separação em filas por classificação,
+  atendimento com prioridade entre categorias e impressão de uma tabela com
+  horários e situação de espera.
+- **Melhor — parcialmente realizado:** foram criados testes para funções de
+  leitura, conversão, enfileiramento e formatação. A simulação ainda não tem
+  testes de ponta a ponta que verifiquem toda a sequência de atendimentos.
+- **Ótimo — não realizado:** integração com dados operacionais atualizados,
+  interface interativa e modelagem de duração de consultas e capacidade de
+  atendimento. Esses itens estão fora do escopo atual e exigiriam validação
+  adequada; o programa não deve ser usado para orientar atendimento real.
 
-O projeto pode ser reutilizado para estudar filas, prioridade, leitura de CSV,
-manipulação de horários e testes automatizados. Alterações devem preservar
-explicitamente o caráter fictício e didático da simulação.
+#### Colaboradores
+
+
+#### Declaração de uso de IA
+Foi utilizada a ferramenta ChatGPT, entre 09/12 e 10/12/2026, exclusivamente
+para sugerir casos de teste para as funções já escritas. O código foi escrito,
+revisado e testado por nós, e assumimos total responsabilidade pelo seu conteúdo." 

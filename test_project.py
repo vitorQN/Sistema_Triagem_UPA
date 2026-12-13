@@ -64,6 +64,26 @@ def test_enfileirar_distribui_registros_por_classificacao():
     assert list(nao_urgente) == []
 
 
+def test_enfileirar_ignora_classificacao_desconhecida():
+    geral = [
+        {"classificacao": "Outra", "horario_chegada": "09:00", "senha": "A01"}
+    ]
+
+    filas = enfileirar(geral)
+
+    for fila in filas:
+        assert len(fila) == 0
+
+
+def test_enfileirar_com_lista_vazia():
+    
+    filas = enfileirar([])
+
+    assert len(filas) == 4
+    for fila in filas:
+            assert len(fila) == 0
+
+
 
 def test_formata_resposta_imprime_atendimento(capsys):
     dados = [["A01", "09:15", "09:30", "Sem atraso"]]

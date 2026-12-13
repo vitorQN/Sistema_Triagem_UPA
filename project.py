@@ -26,6 +26,8 @@ def enfileirar(geral):
             filas[prioridade].append(
                 [classificacao.get("horario_chegada"), classificacao.get("senha")]
             )
+        else:
+            print(f"Classificação desconhecida: {prioridade}")
 
     return emergencia, urgencia, pouco_urgente, nao_urgente
 

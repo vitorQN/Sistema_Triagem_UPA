@@ -1,6 +1,5 @@
-def checar_tempo(tempo,tempo2):
-
-    diferenca=converter(tempo2)-converter(tempo)
+def checar_tempo(tempo, tempo2):
+    diferenca = converter(tempo2) - converter(tempo)
     return diferenca
 
 
@@ -21,6 +20,6 @@ def desconverter(cont):
     minutos=cont%60
     if minutos==0:
         minutos="00"
-    else:
-        minutos=str(minutos)
+    elif minutos<10:
+        minutos="0"+str(minutos)
     return f"{hora}:{minutos}"

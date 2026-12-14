@@ -15,8 +15,9 @@ def ler_dados(arquivo: str | Path) -> list[Registro]:
 
         cabecalhos = []
         for campo in leitor.fieldnames:
-            if campo != None:
-                cabecalhos.append(campo.strip())
+            campo = campo.strip()
+            if campo != None and campo != "":
+                cabecalhos.append(campo)
 
         if len(cabecalhos) != len(leitor.fieldnames) or len(set(cabecalhos)) != len(cabecalhos):
             print(f"O arquivo {arquivo} possui cabeçalhos vazios ou duplicados.")
@@ -32,15 +33,19 @@ def ler_dados(arquivo: str | Path) -> list[Registro]:
                 return []
             
             registro: Registro = {}
-            
+
             for campo in cabecalhos:
                 valor = linha.get(campo)
                 if valor != None:
                     valor = valor.strip()
-                    if valor == "":
-                        valor = None
-                registro[campo] = valor
-            registros.append(registro)
+
+                if valor != None and valor != "":
+                    registro[campo] = valor
+
+
+            if len(registro) == len(cabecalhos):
+                registros.append(registro)
+                
             numero_linha += 1
 
     return registros

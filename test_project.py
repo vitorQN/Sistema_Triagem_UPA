@@ -1,3 +1,4 @@
+import pytest
 from dados.leitura_dados import ler_dados
 from checar_tempo import *
 from formata import formata_resposta
@@ -16,8 +17,7 @@ def test_ler_dados_le_csv_e_limpa_valores(tmp_path):
     resultado = ler_dados(arquivo)
 
     assert resultado == [
-        {"senha": "A01", "classificacao": "Emergencia", "horario_chegada": "09:15"},
-        {"senha": "A02", "classificacao": "Urgencia", "horario_chegada": None},
+        {"senha": "A01", "classificacao": "Emergencia", "horario_chegada": "09:15"}
     ]
 
 

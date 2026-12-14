@@ -1,0 +1,15 @@
+﻿horario_chegada;senha;classificacao;observacao
+00:00;S001;;Chegada no inicio do dia
+00:00;S002;Urgencia;Chegadas simultaneas no mesmo minuto
+23:59;S003;Nao urgente;Chegada no fim do dia
+13:05;S004;Pouco urgente;Chegada em horario valido no intervalo da simulacao
+25:10;S005;Urgencia;Hora invalida acima de 23
+10:75;S006;Nao urgente;Minuto invalido acima de 59
+abc;S007;Urgencia;Texto em vez de horario
+;S008;Urgencia;Horario vazio
+09:30;;Pouco urgente;Senha vazia
+09:30;S010;;Classificacao vazia
+09:30;S011;Correria;Classificacao desconhecida
+09:30;S012;Emergencia;Classificacao esperada sem acento
+09:30;S001;Urgencia;Senha duplicada para caso atipico
+09:3;S014;Nao urgente;Horario sem dois digitos nos minutos

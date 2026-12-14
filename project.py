@@ -27,7 +27,7 @@ def enfileirar(geral):
                 [classificacao.get("horario_chegada"), classificacao.get("senha")]
             )
         else:
-            print(f"Classificação desconhecida: {prioridade}")
+            print(f"Classificação desconhecida: Senha:{classificacao.get('senha')}")
 
     return emergencia, urgencia, pouco_urgente, nao_urgente
 
@@ -85,8 +85,10 @@ def main() :
             formatacao.append([item[1],item[0], desconverter(cont), "Sem atraso"])  
             nao_urgente.popleft()
 
+
     formata_resposta(formatacao)
 
+    print(f"Um total de {len(emergencia + urgencia + pouco_urgente + nao_urgente)} pacientes foram remanejados para o dia seguinte.")
 
 
 if __name__ == "__main__":

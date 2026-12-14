@@ -1,9 +1,9 @@
 # Triagem por classificação de risco na UPA de Cruz das Almas
 #### Autor(es): Vitor de Queiroz Nunes e Bryan Lucas Santos Gonçalves
 #### Turma: Algoritmos e Programação — 2026.2 (terça e quinta)
-#### Vídeo: [Adicionar o link do vídeo de apresentação]
+#### Vídeo: [[link do vídeo de apresentação](https://drive.google.com/drive/folders/16A8GxzsJkFO51fzp-WpSL3GedvwUQTVH?usp=sharing)]
 
-#### Descrição
+### Descrição
 Este projeto é uma simulação didática da organização do atendimento em uma
 Unidade de Pronto Atendimento (UPA) por classificação de risco. O problema
 abordado é a ordem de atendimento: ela considera a prioridade da classificação,
@@ -31,7 +31,7 @@ python -m pytest -q
 Esta é uma simulação educacional, não uma ferramenta clínica. Ela não modela
 consultas, profissionais, capacidade da unidade ou decisões reais de triagem.
 
-#### Arquivos
+### Arquivos
 - `project.py`: fluxo principal; carrega as chegadas, chama `enfileirar` para
   montar as filas e executa a simulação.
 - `checar_tempo.py`: converte horários para minutos, calcula diferenças e
@@ -57,7 +57,7 @@ Os dados de chegada são fictícios. Os tempos por classificação são os dados
 de referência do tema, cuja fonte e contexto estão descritos em
 `dados/03_triagem_upa/LEIA-ME.txt`.
 
-#### Decisões de projeto
+### Decisões de projeto
 Foi escolhida uma fila FIFO (`deque`) para cada classificação, em vez de uma
 pilha. Uma fila permite retirar primeiro quem chegou há mais tempo dentro da
 mesma categoria; uma pilha atenderia primeiro a chegada mais recente. A função
@@ -74,7 +74,12 @@ Os horários são discretos: uma chegada pode aguardar até o próximo intervalo
 simulado para ser considerada. O programa não estima duração de consulta nem
 simula a disponibilidade de equipes.
 
-#### Planejado × realizado
+
+### Diagrama
+![Diagrama do sistema de triagem da UPA](diagrama_Triagem_Upa.png)
+
+
+### Planejado × realizado
 - **Bom — realizado:** leitura dos dados, separação em filas por classificação,
   atendimento com prioridade entre categorias e impressão de uma tabela com
   horários e situação de espera.
@@ -86,10 +91,10 @@ simula a disponibilidade de equipes.
   atendimento. Esses itens estão fora do escopo atual e exigiriam validação
   adequada; o programa não deve ser usado para orientar atendimento real.
 
-#### Colaboradores
 
 
-#### Declaração de uso de IA
+
+### Declaração de uso de IA
 Foi utilizada a ferramenta ChatGPT, entre 09/12 e 10/12/2026, exclusivamente
 para sugerir casos de teste para as funções já escritas. O código foi escrito,
 revisado e testado por nós, e assumimos total responsabilidade pelo seu conteúdo." 

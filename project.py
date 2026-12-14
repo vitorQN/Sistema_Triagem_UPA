@@ -41,7 +41,7 @@ def primeiro_item(fila):
 
 def main() :
    
-    geral=ler_dados(PASTA_DADOS / "chegadas_ficticio.csv")
+    geral=ler_dados(PASTA_DADOS / "chegadas_casos_atipicos.csv")
 
     emergencia, urgencia, pouco_urgente, nao_urgente = enfileirar(geral)
 
